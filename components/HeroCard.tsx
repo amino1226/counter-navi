@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Hero, ROLE_LABEL, TIER_COLOR } from '../data/types';
+import { Theme, useTheme } from '../theme/theme';
 import HeroAvatar from './HeroAvatar';
 
 export default function HeroCard({
@@ -11,6 +12,8 @@ export default function HeroCard({
   onPress?: () => void;
   subtitle?: string;
 }) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   return (
     <Pressable style={styles.card} onPress={onPress}>
       <HeroAvatar hero={hero} />
@@ -25,44 +28,45 @@ export default function HeroCard({
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 10,
-    gap: 12,
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 1,
-  },
-  info: {
-    flex: 1,
-  },
-  name: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#1a1a1a',
-  },
-  sub: {
-    fontSize: 13,
-    color: '#777',
-    marginTop: 2,
-  },
-  tierBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tierText: {
-    color: '#fff',
-    fontWeight: '700',
-    fontSize: 13,
-  },
-});
+const getStyles = (theme: Theme) =>
+  StyleSheet.create({
+    card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: theme.cardBackground,
+      borderRadius: 12,
+      padding: 12,
+      marginBottom: 10,
+      gap: 12,
+      shadowColor: '#000',
+      shadowOpacity: theme.dark ? 0.3 : 0.06,
+      shadowRadius: 4,
+      shadowOffset: { width: 0, height: 2 },
+      elevation: 1,
+    },
+    info: {
+      flex: 1,
+    },
+    name: {
+      fontSize: 16,
+      fontWeight: '700',
+      color: theme.text,
+    },
+    sub: {
+      fontSize: 13,
+      color: theme.subText,
+      marginTop: 2,
+    },
+    tierBadge: {
+      width: 28,
+      height: 28,
+      borderRadius: 14,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    tierText: {
+      color: '#fff',
+      fontWeight: '700',
+      fontSize: 13,
+    },
+  });

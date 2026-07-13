@@ -1,13 +1,17 @@
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import HeroAvatar from '../../components/HeroAvatar';
+import HeroAvatarPicker from '../../components/HeroAvatarPicker';
 import { HEROES } from '../../data/heroes';
 import { suggestCounters } from '../../lib/suggestCounters';
+import { Theme, useTheme } from '../../theme/theme';
 
 const MAX_ENEMIES = 5;
 
 export default function PickerScreen() {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -27,23 +31,7 @@ export default function PickerScreen() {
         敵チームのヒーローを選ぶと（最大{MAX_ENEMIES}人）、おすすめのカウンターピックを提案します。
       </Text>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.grid}>
-        <View style={styles.gridInner}>
-          {HEROES.map((h) => {
-            const active = selected.includes(h.id);
-            return (
-              <Pressable key={h.id} onPress={() => toggle(h.id)} style={styles.avatarWrap}>
-                <View style={[styles.avatarRing, active && styles.avatarRingActive]}>
-                  <HeroAvatar hero={h} size={44} />
-                </View>
-                <Text style={styles.avatarLabel} numberOfLines={1}>
-                  {h.name}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </ScrollView>
+      <HeroAvatarPicker heroes={HEROES} selectedIds={selected} onToggle={toggle} theme={theme} />
 
       {selected.length === 0 ? (
         <View style={styles.empty}>
@@ -86,42 +74,30 @@ export default function PickerScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F2F3F5' },
-  instruction: {
-    fontSize: 13,
-    color: '#555',
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 8,
-    lineHeight: 18,
-  },
-  grid: { flexGrow: 0, height: 92, marginBottom: 8 },
-  gridInner: { flexDirection: 'row', paddingHorizontal: 12, gap: 4 },
-  avatarWrap: { alignItems: 'center', width: 62, paddingVertical: 6 },
-  avatarRing: {
-    padding: 3,
-    borderRadius: 26,
-    borderWidth: 2,
-    borderColor: 'transparent',
-  },
-  avatarRingActive: {
-    borderColor: '#E0A526',
-  },
-  avatarLabel: { fontSize: 10, color: '#555', marginTop: 4, textAlign: 'center' },
-  list: { paddingHorizontal: 16, paddingBottom: 24 },
-  suggestionCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 10,
-  },
-  suggestionName: { fontSize: 16, fontWeight: '700', color: '#1a1a1a' },
-  beatsText: { fontSize: 12, color: '#3BA35C', marginTop: 4 },
-  losesText: { fontSize: 12, color: '#C4463B', marginTop: 2 },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
-  emptyText: { fontSize: 13, color: '#999', textAlign: 'center' },
-});
+const getStyles = (theme: Theme) =>
+  StyleSheet.create({
+    container: { flex: 1, backgroundColor: theme.background },
+    instruction: {
+      fontSize: 13,
+      color: theme.subText,
+      paddingHorizontal: 16,
+      paddingTop: 12,
+      paddingBottom: 8,
+      lineHeight: 18,
+    },
+    list: { paddingHorizontal: 16, paddingBottom: 24, marginTop: 8 },
+    suggestionCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      backgroundColor: theme.cardBackground,
+      borderRadius: 12,
+      padding: 12,
+      marginBottom: 10,
+    },
+    suggestionName: { fontSize: 16, fontWeight: '700', color: theme.text },
+    beatsText: { fontSize: 12, color: theme.positive, marginTop: 4 },
+    losesText: { fontSize: 12, color: theme.negative, marginTop: 2 },
+    empty: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
+    emptyText: { fontSize: 13, color: theme.subText, textAlign: 'center' },
+  });

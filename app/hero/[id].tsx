@@ -4,16 +4,19 @@ import HeroAvatar from '../../components/HeroAvatar';
 import HeroCard from '../../components/HeroCard';
 import { getHero } from '../../data/heroes';
 import { ROLE_LABEL } from '../../data/types';
+import { Theme, useTheme } from '../../theme/theme';
 
 export default function HeroDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const hero = getHero(id);
 
   if (!hero) {
     return (
       <View style={styles.center}>
-        <Text>ヒーローが見つかりませんでした。</Text>
+        <Text style={{ color: theme.text }}>ヒーローが見つかりませんでした。</Text>
       </View>
     );
   }
@@ -60,22 +63,23 @@ export default function HeroDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F2F3F5' },
-  content: { padding: 16, paddingBottom: 32 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 12 },
-  name: { fontSize: 22, fontWeight: '700', color: '#1a1a1a' },
-  role: { fontSize: 14, color: '#777', marginTop: 4 },
-  summary: { fontSize: 15, color: '#333', lineHeight: 22, marginBottom: 16 },
-  tipBox: {
-    backgroundColor: '#EAF2FA',
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 20,
-  },
-  tipLabel: { fontSize: 13, fontWeight: '700', color: '#3B82C4', marginBottom: 6 },
-  tipText: { fontSize: 14, color: '#333', lineHeight: 20 },
-  sectionTitle: { fontSize: 16, fontWeight: '700', color: '#1a1a1a', marginTop: 8, marginBottom: 10 },
-  emptyText: { fontSize: 13, color: '#999', marginBottom: 10 },
-});
+const getStyles = (theme: Theme) =>
+  StyleSheet.create({
+    container: { flex: 1, backgroundColor: theme.background },
+    content: { padding: 16, paddingBottom: 32 },
+    center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.background },
+    header: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 12 },
+    name: { fontSize: 22, fontWeight: '700', color: theme.text },
+    role: { fontSize: 14, color: theme.subText, marginTop: 4 },
+    summary: { fontSize: 15, color: theme.text, lineHeight: 22, marginBottom: 16 },
+    tipBox: {
+      backgroundColor: theme.tipBoxBackground,
+      borderRadius: 12,
+      padding: 14,
+      marginBottom: 20,
+    },
+    tipLabel: { fontSize: 13, fontWeight: '700', color: theme.accent, marginBottom: 6 },
+    tipText: { fontSize: 14, color: theme.text, lineHeight: 20 },
+    sectionTitle: { fontSize: 16, fontWeight: '700', color: theme.text, marginTop: 8, marginBottom: 10 },
+    emptyText: { fontSize: 13, color: theme.subText, marginBottom: 10 },
+  });
