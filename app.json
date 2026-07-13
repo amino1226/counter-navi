@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "counter-navi",
+    "name": "カウンターナビ",
     "slug": "counter-navi",
+    "scheme": "counternavi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +21,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "experiments": {
+      "baseUrl": "/counter-navi"
+    },
+    "plugins": [
+      "expo-router"
+    ]
   }
 }

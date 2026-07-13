@@ -1,0 +1,68 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Hero, ROLE_LABEL, TIER_COLOR } from '../data/types';
+import HeroAvatar from './HeroAvatar';
+
+export default function HeroCard({
+  hero,
+  onPress,
+  subtitle,
+}: {
+  hero: Hero;
+  onPress?: () => void;
+  subtitle?: string;
+}) {
+  return (
+    <Pressable style={styles.card} onPress={onPress}>
+      <HeroAvatar hero={hero} />
+      <View style={styles.info}>
+        <Text style={styles.name}>{hero.name}</Text>
+        <Text style={styles.sub}>{subtitle ?? ROLE_LABEL[hero.role]}</Text>
+      </View>
+      <View style={[styles.tierBadge, { backgroundColor: TIER_COLOR[hero.tier] }]}>
+        <Text style={styles.tierText}>{hero.tier}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 10,
+    gap: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 1,
+  },
+  info: {
+    flex: 1,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1a1a1a',
+  },
+  sub: {
+    fontSize: 13,
+    color: '#777',
+    marginTop: 2,
+  },
+  tierBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tierText: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 13,
+  },
+});
